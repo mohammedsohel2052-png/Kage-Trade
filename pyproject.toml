@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=42"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kage-trade"
+version = "0.1.0"
+description = "KageTrade — Binance Futures Testnet trading bot"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+kagetrade = "cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+exclude = ["venv*", "tests*", ".pytest_cache*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
